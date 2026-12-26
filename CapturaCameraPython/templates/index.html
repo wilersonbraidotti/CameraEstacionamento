@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placas Recebidas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        h1 {
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Função para atualizar a tabela com as placas
+        function updatePlacas() {
+            $.ajax({
+                url: '/get_placas',  // Endpoint para pegar as placas
+                method: 'GET',
+                success: function(response) {
+                    // Limpar a tabela antes de adicionar novos dados
+                    var tableBody = $('#placasTableBody');
+                    tableBody.empty();
+                    
+                    // Preencher a tabela com os dados recebidos
+                    response.placas.forEach(function(placa) {
+                        var row = '<tr>';
+                        row += '<td>' + placa.data + '</td>';
+                        row += '<td>' + placa.cor_placa + '</td>';
+                        row += '<td>' + placa.placa + '</td>';
+                        row += '<td>' + placa.tipo + '</td>';
+                        row += '<td>' + placa.modelo + '</td>';
+                        row += '<td>' + placa.cor + '</td>';
+						row += '<td>' + placa.marca + '</td>';
+                        row += '</tr>';
+                        // Inserir as novas placas no topo da tabela
+                        tableBody.prepend(row);  // Usando prepend para adicionar no topo
+                    });
+                }
+            });
+        }
+
+        // Atualizar a tabela a cada 5 segundos
+        $(document).ready(function() {
+            updatePlacas();  // Atualizar na primeira vez
+            setInterval(updatePlacas, 5000);  // Atualizar a cada 5 segundos
+        });
+    </script>
+</head>
+<body>
+
+<h1>Placas de Veículos</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Data</th>
+            <th>Cor da Placa</th>
+            <th>Placa</th>
+            <th>Tipo</th>
+            <th>Modelo</th>
+            <th>Cor</th>
+			<th>Marca</th>
+        </tr>
+    </thead>
+    <tbody id="placasTableBody">
+        <!-- As placas serão inseridas aqui via JavaScript -->
+    </tbody>
+</table>
+
+</body>
+</html>
